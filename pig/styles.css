@@ -1,0 +1,394 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f7f6f2;
+    color: #191919;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.game-container {
+    max-width: 1500px;
+    margin: auto;
+}
+
+header {
+    padding: 20px;
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid #d4d4d4;
+    padding-bottom: 15px;
+}
+
+.topline p {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+h1, h2, h3 {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+h1 {
+    font-size: clamp(48px, 10vw, 110px);
+    line-height: 1;
+    letter-spacing: -5px;
+    margin: 45px 0 15px;
+}
+
+h1 span {
+    color: #7463d9;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 20px;
+}
+
+.player {
+    background: #eae8e2;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    padding: 25px;
+    transition: background 0.3s ease, border 0.3s ease, transform 0.3s ease;
+}
+
+.player.active {
+    background: #ede9ff;
+    border-color: #7463d9;
+}
+
+.player.winner {
+    background: #d8f3dc;
+    border-color: #3c9a62;
+}
+
+.player-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.turn-indicator {
+    background: #7463d9;
+    color: white;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0;
+}
+
+.active .turn-indicator {
+    opacity: 1;
+}
+
+.player h2 {
+    font-size: 28px;
+    margin: 30px 0;
+}
+
+.score-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+.score {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 100px;
+    font-weight: 700;
+    line-height: 1;
+    margin: 15px 0 40px;
+}
+
+.turn-score {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.turn-score p {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.turn-score span {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 35px;
+    font-weight: 700;
+    color: #7463d9;
+}
+
+.center-panel {
+    background: #191919;
+    border-radius: 18px;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.round-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #b3a8ff;
+}
+
+.dice-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.die {
+    width: 95px;
+    height: 95px;
+    background: white;
+    color: #7463d9;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 80px;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+.die.rolling {
+    animation: diceRoll 0.5s ease;
+}
+
+@keyframes diceRoll {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.15);
+    }
+
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+.game-message {
+    font-size: 16px;
+    font-weight: 600;
+    min-height: 50px;
+    max-width: 270px;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 260px;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 16px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#roll {
+    background: #b3a8ff;
+    color: #191919;
+}
+
+#roll:hover {
+    background: #d0c9ff;
+}
+
+#pass {
+    background: white;
+    color: #191919;
+}
+
+#pass:hover {
+    background: #eae8e2;
+}
+
+#new-game {
+    background: transparent;
+    border: 1px solid #666;
+    color: white;
+}
+
+#new-game:hover {
+    background: #333;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.instructions {
+    padding: 60px 20px;
+}
+
+.section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #7463d9;
+    letter-spacing: 2px;
+}
+
+.instructions h2 {
+    font-size: 45px;
+    letter-spacing: -2px;
+    margin: 10px 0 35px;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.rules-grid article {
+    border-top: 2px solid #191919;
+    padding-top: 20px;
+}
+
+.rules-grid article span {
+    color: #7463d9;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.rules-grid h3 {
+    font-size: 22px;
+    margin: 20px 0 10px;
+}
+
+.rules-grid article p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px;
+    border-top: 1px solid #d4d4d4;
+}
+
+footer p {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+@media only screen and (min-width: 600px) {
+    header {
+        padding: 30px 40px;
+    }
+
+    .game-board {
+        padding: 20px 40px;
+    }
+
+    .rules-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    .instructions {
+        padding: 80px 40px;
+    }
+
+    footer {
+        padding: 20px 40px;
+    }
+}
+
+@media only screen and (min-width: 1000px) {
+    h1 {
+        margin-top: 65px;
+    }
+
+    .game-board {
+        grid-template-columns: 1fr 1.1fr 1fr;
+        gap: 15px;
+    }
+
+    .player {
+        min-height: 480px;
+        padding: 30px;
+    }
+
+    .center-panel {
+        min-height: 480px;
+    }
+
+    .rules-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .instructions {
+        padding-top: 100px;
+        padding-bottom: 100px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

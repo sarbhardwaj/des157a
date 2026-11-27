@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game On! | Pig Dice</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="game-container">
+        <header>
+            <div class="topline">
+                <p>STUDIO 03 / GAME ON!</p>
+                <p>THE GAME OF PIG</p>
+            </div>
+
+            <h1>ROLL THE <span>DICE.</span></h1>
+            <p class="subtitle">Push your luck. Play it smart. First to 30 wins.</p>
+        </header>
+
+        <main>
+            <section class="game-board">
+                <div class="player active" id="player1">
+                    <div class="player-heading">
+                        <p class="player-label">PLAYER 01</p>
+                        <span class="turn-indicator">YOUR TURN</span>
+                    </div>
+
+                    <h2>Player One</h2>
+                    <p class="score-label">TOTAL SCORE</p>
+                    <p class="score" id="score1">0</p>
+
+                    <div class="turn-score">
+                        <p>THIS TURN</p>
+                        <span id="turn1">0</span>
+                    </div>
+                </div>
+
+                <div class="center-panel">
+                    <p class="round-label">TAKE YOUR CHANCE</p>
+
+                    <div class="dice-container">
+                        <div class="die" id="die1">⚀</div>
+                        <div class="die" id="die2">⚀</div>
+                    </div>
+
+                    <p class="game-message" id="game-message">Player One, roll the dice!</p>
+
+                    <div class="controls">
+                        <button id="roll">ROLL DICE</button>
+                        <button id="pass">HOLD SCORE</button>
+                        <button id="new-game">NEW GAME</button>
+                    </div>
+                </div>
+
+                <div class="player" id="player2">
+                    <div class="player-heading">
+                        <p class="player-label">PLAYER 02</p>
+                        <span class="turn-indicator">YOUR TURN</span>
+                    </div>
+
+                    <h2>Player Two</h2>
+                    <p class="score-label">TOTAL SCORE</p>
+                    <p class="score" id="score2">0</p>
+
+                    <div class="turn-score">
+                        <p>THIS TURN</p>
+                        <span id="turn2">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="instructions">
+                <div>
+                    <p class="section-label">THE RULES</p>
+                    <h2>HOW TO PLAY</h2>
+                </div>
+
+                <div class="rules-grid">
+                    <article>
+                        <span>01</span>
+                        <h3>ROLL</h3>
+                        <p>Roll two dice to build your score. Keep rolling to earn more points.</p>
+                    </article>
+
+                    <article>
+                        <span>02</span>
+                        <h3>HOLD</h3>
+                        <p>Hold your score to save your points and pass the turn to the other player.</p>
+                    </article>
+
+                    <article>
+                        <span>03</span>
+                        <h3>WATCH OUT</h3>
+                        <p>Roll a one and your turn ends. Roll two ones and your total score resets to zero.</p>
+                    </article>
+
+                    <article>
+                        <span>04</span>
+                        <h3>WIN</h3>
+                        <p>Be the first player to reach 30 points and claim victory.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>GAME ON! / STUDIO 03</p>
+            <p>DES 157A · UC DAVIS · 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
