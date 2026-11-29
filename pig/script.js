@@ -1,31 +1,24 @@
+
 (function () {
     "use strict";
 
     console.log('reading js');
 
-    const game = {
-        players: [
-            {
-                name: "Player One",
-                score: 0
-            },
-            {
-                name: "Player Two",
-                score: 0
-            }
-        ],
-        currentPlayer: 0,
-        turnScore: 0,
-        winningScore: 30,
-        gameOver: false
+    const gameData = {
+        dice: ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'],
+        players: ['Player One', 'Player Two'],
+        score: [0, 0],
+        roll1: 0,
+        roll2: 0,
+        rollSum: 0,
+        index: 0,
+        gameEnd: 29,
+        gameOver: false,
+        waiting: false
     };
 
-    const dice = [
-        document.querySelector('#die1'),
-        document.querySelector('#die2')
-    ];
-
-    const diceFaces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+    const die1 = document.querySelector('#die1');
+    const die2 = document.querySelector('#die2');
 
     const rollButton = document.querySelector('#roll');
     const passButton = document.querySelector('#pass');
@@ -33,151 +26,166 @@
 
     const message = document.querySelector('#game-message');
 
-    const playerPanels = [
-        document.querySelector('#player1'),
-        document.querySelector('#player2')
-    ];
+    const player1 = document.querySelector('#player1');
+    const player2 = document.querySelector('#player2');
 
-    const scoreDisplays = [
-        document.querySelector('#score1'),
-        document.querySelector('#score2')
-    ];
+    const score1 = document.querySelector('#score1');
+    const score2 = document.querySelector('#score2');
 
-    const turnDisplays = [
-        document.querySelector('#turn1'),
-        document.querySelector('#turn2')
-    ];
+    const turn1 = document.querySelector('#turn1');
+    const turn2 = document.querySelector('#turn2');
 
-    function updateDisplay() {
-        for (let i = 0; i < game.players.length; i++) {
-            scoreDisplays[i].textContent = game.players[i].score;
-            turnDisplays[i].textContent = game.currentPlayer === i ? game.turnScore : 0;
+    function showCurrentScore() {
+        score1.textContent = gameData.score[0];
+        score2.textContent = gameData.score[1];
 
-            playerPanels[i].classList.remove('active');
+        turn1.textContent = '0';
+        turn2.textContent = '0';
 
-            if (game.currentPlayer === i && !game.gameOver) {
-                playerPanels[i].classList.add('active');
+        player1.classList.remove('active');
+        player2.classList.remove('active');
+
+        if (!gameData.gameOver) {
+            if (gameData.index === 0) {
+                player1.classList.add('active');
+            } else {
+                player2.classList.add('active');
             }
         }
     }
 
-    function switchPlayer() {
-        game.turnScore = 0;
+    function setUpTurn() {
+        gameData.waiting = false;
 
-        if (game.currentPlayer === 0) {
-            game.currentPlayer = 1;
-        } else {
-            game.currentPlayer = 0;
-        }
-
-        message.textContent = `${game.players[game.currentPlayer].name}, roll the dice!`;
-
-        updateDisplay();
-    }
-
-    function rollDice() {
-        if (game.gameOver) {
-            return;
-        }
-
-        const roll1 = Math.floor(Math.random() * 6) + 1;
-        const roll2 = Math.floor(Math.random() * 6) + 1;
-
-        dice[0].textContent = diceFaces[roll1 - 1];
-        dice[1].textContent = diceFaces[roll2 - 1];
-
-        for (let i = 0; i < dice.length; i++) {
-            dice[i].classList.remove('rolling');
-            void dice[i].offsetWidth;
-            dice[i].classList.add('rolling');
-        }
-
-        if (roll1 === 1 && roll2 === 1) {
-            game.players[game.currentPlayer].score = 0;
-
-            message.textContent = 'Snake eyes! Your total score is back to zero.';
-
-            updateDisplay();
-
-            setTimeout(function () {
-                switchPlayer();
-            }, 1200);
-
-        } else if (roll1 === 1 || roll2 === 1) {
-            message.textContent = 'You rolled a one! Your turn is over.';
-
-            game.turnScore = 0;
-
-            updateDisplay();
-
-            setTimeout(function () {
-                switchPlayer();
-            }, 1200);
-
-        } else {
-            game.turnScore += roll1 + roll2;
-
-            message.textContent = `You rolled ${roll1 + roll2}! Roll again or hold your score.`;
-
-            updateDisplay();
-        }
-    }
-
-    function holdScore() {
-        if (game.gameOver) {
-            return;
-        }
-
-        game.players[game.currentPlayer].score += game.turnScore;
-        game.turnScore = 0;
-
-        updateDisplay();
-
-        if (game.players[game.currentPlayer].score >= game.winningScore) {
-            endGame();
-        } else {
-            switchPlayer();
-        }
-    }
-
-    function endGame() {
-        game.gameOver = true;
-
-        message.textContent = `${game.players[game.currentPlayer].name} wins! Congratulations!`;
-
-        playerPanels[game.currentPlayer].classList.remove('active');
-        playerPanels[game.currentPlayer].classList.add('winner');
-
-        rollButton.disabled = true;
-        passButton.disabled = true;
-    }
-
-    function newGame() {
-        game.players[0].score = 0;
-        game.players[1].score = 0;
-
-        game.currentPlayer = 0;
-        game.turnScore = 0;
-        game.gameOver = false;
-
-        dice[0].textContent = '⚀';
-        dice[1].textContent = '⚀';
-
-        playerPanels[0].classList.remove('winner');
-        playerPanels[1].classList.remove('winner');
+        message.textContent = `${gameData.players[gameData.index]}, roll the dice!`;
 
         rollButton.disabled = false;
         passButton.disabled = false;
 
-        message.textContent = 'Player One, roll the dice!';
-
-        updateDisplay();
+        showCurrentScore();
     }
 
-    rollButton.addEventListener('click', rollDice);
-    passButton.addEventListener('click', holdScore);
+    function switchPlayer() {
+        if (gameData.index === 0) {
+            gameData.index = 1;
+        } else {
+            gameData.index = 0;
+        }
+
+        setUpTurn();
+    }
+
+    function checkWinningCondition() {
+        if (gameData.score[gameData.index] > gameData.gameEnd) {
+            gameData.gameOver = true;
+
+            message.textContent = `${gameData.players[gameData.index]} wins with ${gameData.score[gameData.index]} points!`;
+
+            player1.classList.remove('active');
+            player2.classList.remove('active');
+
+            if (gameData.index === 0) {
+                player1.classList.add('winner');
+            } else {
+                player2.classList.add('winner');
+            }
+
+            rollButton.disabled = true;
+            passButton.disabled = true;
+
+        } else {
+            showCurrentScore();
+        }
+    }
+
+    function throwDice() {
+        if (gameData.gameOver || gameData.waiting) {
+            return;
+        }
+
+        gameData.roll1 = Math.floor(Math.random() * 6) + 1;
+        gameData.roll2 = Math.floor(Math.random() * 6) + 1;
+
+        gameData.rollSum = gameData.roll1 + gameData.roll2;
+
+        die1.textContent = gameData.dice[gameData.roll1 - 1];
+        die2.textContent = gameData.dice[gameData.roll2 - 1];
+
+        die1.classList.remove('rolling');
+        die2.classList.remove('rolling');
+
+        void die1.offsetWidth;
+        void die2.offsetWidth;
+
+        die1.classList.add('rolling');
+        die2.classList.add('rolling');
+
+        if (gameData.rollSum === 2) {
+            gameData.score[gameData.index] = 0;
+
+            message.textContent = 'Snake eyes! Your total score is back to zero.';
+
+            showCurrentScore();
+
+            gameData.waiting = true;
+            rollButton.disabled = true;
+            passButton.disabled = true;
+
+            setTimeout(switchPlayer, 1200);
+
+        } else if (gameData.roll1 === 1 || gameData.roll2 === 1) {
+            message.textContent = 'You rolled a one! Switching players.';
+
+            gameData.waiting = true;
+            rollButton.disabled = true;
+            passButton.disabled = true;
+
+            setTimeout(switchPlayer, 1200);
+
+        } else {
+            gameData.score[gameData.index] =
+                gameData.score[gameData.index] + gameData.rollSum;
+
+            message.textContent = `You rolled ${gameData.rollSum}! Roll again or pass.`;
+
+            checkWinningCondition();
+        }
+    }
+
+    function passTurn() {
+        if (gameData.gameOver || gameData.waiting) {
+            return;
+        }
+
+        switchPlayer();
+    }
+
+    function newGame() {
+        gameData.score[0] = 0;
+        gameData.score[1] = 0;
+
+        gameData.roll1 = 0;
+        gameData.roll2 = 0;
+        gameData.rollSum = 0;
+
+        gameData.index = Math.round(Math.random());
+
+        gameData.gameOver = false;
+        gameData.waiting = false;
+
+        die1.textContent = '⚀';
+        die2.textContent = '⚀';
+
+        player1.classList.remove('winner');
+        player2.classList.remove('winner');
+
+        setUpTurn();
+    }
+
+    rollButton.addEventListener('click', throwDice);
+    passButton.addEventListener('click', passTurn);
     newGameButton.addEventListener('click', newGame);
 
-    updateDisplay();
+    newGame();
 
 })();
