@@ -1,0 +1,386 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #c4b0f5;
+    color: #211c29;
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.5;
+}
+
+.game-container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 20px;
+}
+
+h1, h2, h3, button, .score, .turn-score span {
+    font-family: 'Bungee', sans-serif;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+header, .instructions, .player, .center-panel {
+    border: 3px solid #211c29;
+    box-shadow: 5px 5px #211c29;
+}
+
+.topline, .banner, footer {
+    background: #211c29;
+    color: #fff7e7;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.topline, footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Make the title have a older arcade taste */
+
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background: #fde65b;
+    text-align: center;
+    padding: 20px 5px;
+}
+
+.hero-label {
+    font-family: 'Bungee', sans-serif;
+    font-size: 14px;
+}
+
+h1 {
+    font-size: 65px;
+    line-height: 1.1;
+    color: #ff7b9c;
+    text-shadow: 3px 3px #211c29, 6px 6px #211c29;
+}
+
+.subtitle {
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+.header-dice {
+    width: 40px;
+    height: 40px;
+}
+
+.left-dice {
+    transform: rotate(-15deg);
+}
+
+.right-dice {
+    transform: rotate(15deg);
+}
+
+.banner {
+    text-align: center;
+}
+
+/* Split the instructions into their own cards */
+
+.instructions {
+    background: #fff7e7;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #62439a;
+    letter-spacing: 1px;
+}
+
+h2 {
+    font-size: 26px;
+}
+
+.rules-grid, .game-board {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.rules-grid {
+    margin-top: 15px;
+}
+
+.rules-grid article {
+    background: #fde65b;
+    border: 2px solid #211c29;
+    box-shadow: 3px 3px #211c29;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.rules-grid article:nth-child(2),
+.rules-grid article:nth-child(3) {
+    background: #ff9eb7;
+}
+
+.rules-grid h3 {
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+/* Create a bit of separation between the game and the instructions */
+
+.game-heading {
+    margin: 30px 0 15px;
+}
+
+/* Used colors to indicate whose turn it is */
+
+.player {
+    background: #fff7e7;
+    padding: 20px;
+    transition: background 0.3s;
+}
+
+#player1.active {
+    background: #fde65b;
+}
+
+#player2.active {
+    background: #ff9eb7;
+}
+
+#player1.winner, #player2.winner {
+    background: #b7eb9d;
+    animation: winner 0.6s ease 3;
+}
+
+.player-heading, .turn-score {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-label, .score-label, .round-label, .turn-score {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.turn-indicator {
+    background: #211c29;
+    color: #fff7e7;
+    padding: 5px 8px;
+    font-size: 10px;
+    opacity: 0;
+}
+
+.active .turn-indicator,
+.winner .turn-indicator {
+    opacity: 1;
+}
+
+.player h2 {
+    font-size: 22px;
+    margin: 20px 0;
+}
+
+.score {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+.turn-score {
+    background: #fff7e7;
+    border: 2px solid #211c29;
+    padding: 12px;
+}
+
+.turn-score span {
+    font-size: 25px;
+    color: #62439a;
+}
+
+/* Keep the middle dark to focus on the dice */
+
+.center-panel {
+    background: #211c29;
+    color: #fff7e7;
+    padding: 25px 20px;
+    text-align: center;
+    grid-row: 1;
+}
+
+.round-label {
+    color: #fde65b;
+}
+
+.dice-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.die {
+    width: 85px;
+    height: 85px;
+}
+
+/* Keep the roll animation with the new dice */
+
+.die.rolling {
+    animation: diceRoll 0.5s ease;
+}
+
+@keyframes diceRoll {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* A bit of motion to highlight the winner */
+
+@keyframes winner {
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.game-message {
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 65px;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 260px;
+    margin: 15px auto 0;
+}
+
+/* Make the buttons resemble actual arcade buttons */
+
+button {
+    border: 2px solid #211c29;
+    box-shadow: 4px 4px #fff7e7;
+    padding: 12px;
+    font-size: 13px;
+    color: #211c29;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+button:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+#roll {
+    background: #fde65b;
+}
+
+#pass {
+    background: #ff9eb7;
+}
+
+#new-game {
+    background: #c4b0f5;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+footer {
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+footer a {
+    color: #fde65b;
+}
+
+/* Modified to fit on larger and tablet devices */
+
+@media only screen and (min-width: 600px) {
+    .hero {
+        gap: 40px;
+    }
+
+    h1 {
+        font-size: 100px;
+    }
+
+    .header-dice {
+        width: 80px;
+        height: 80px;
+    }
+
+    .rules-grid, .game-board {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .center-panel {
+        grid-column: 1 / 3;
+    }
+}
+
+/* Combine the three sections for use on a desktop */
+
+@media only screen and (min-width: 1000px) {
+    h1 {
+        font-size: 120px;
+    }
+
+    .rules-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .game-board {
+        grid-template-columns: 1fr 1.1fr 1fr;
+    }
+
+    .center-panel {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .player {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+/* Decreased the animation for people who do not like lots of motion */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
